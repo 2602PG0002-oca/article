@@ -1,0 +1,22 @@
+<h1>ログイン</h1>
+
+<%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
+  <div class="form-group">
+    <%= f.label :email, "メールアドレス" %>
+    <%= f.email_field :email, autofocus: true, autocomplete: "email" %>
+  </div>
+
+  <div class="form-group">
+    <%= f.label :password, "パスワード" %>
+    <%= f.password_field :password, autocomplete: "current-password" %>
+  </div>
+
+  <div>
+    <%= f.submit "ログイン", class: "btn btn-primary" %>
+  </div>
+<% end %>
+
+<div class="margin-top-16">
+  <%= link_to "サインアップはこちら", new_user_registration_path %> |
+  <%= link_to "トップ画面へ戻る", root_path %>
+</div>

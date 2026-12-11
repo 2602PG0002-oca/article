@@ -1,0 +1,11 @@
+<h1>マイページ</h1>
+
+<div class="profile-card">
+  <p><strong>名前：</strong><%= @user.name %></p>
+  <p><strong>メールアドレス：</strong><%= @user.email %></p>
+</div>
+
+<div class="nav-links">
+  <%= button_to "ログアウト", destroy_user_session_path, method: :delete, class: "btn btn-danger" %>
+  <%= link_to "トップ画面へ", root_path, class: "btn btn-secondary" %>
+</div>
