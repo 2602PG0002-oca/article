@@ -1,0 +1,25 @@
+<h1>投稿一覧</h1>
+
+<div class="action-group margin-bottom-16">
+  <%= link_to "新規投稿", new_post_path, class: "btn btn-primary" %>
+  <%= link_to "マイページへ", mypage_path, class: "btn btn-secondary" %>
+</div>
+
+<% if @posts.any? %>
+  <div class="posts-grid">
+    <% @posts.each do |post| %>
+      <div class="post-card">
+        <h3><%= link_to post.title, post_path(post), class: "post-title-link" %></h3>
+        <p class="meta-text">投稿者：<%= post.user.name %></p>
+        <% if post.image.attached? %>
+          <div>
+            <%= image_tag post.image, width: 300, height: 300, class: "image-300", alt: post.title %>
+          </div>
+        <% end %>
+        <p><%= truncate(post.content, length: 60) %></p>
+      </div>
+    <% end %>
+  </div>
+<% else %>
+  <p>まだ投稿がありません。</p>
+<% end %>

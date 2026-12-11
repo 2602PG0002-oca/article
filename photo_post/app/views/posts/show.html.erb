@@ -1,0 +1,24 @@
+<h1>投稿詳細</h1>
+
+<div class="post-detail-card">
+  <h2><%= @post.title %></h2>
+  <p class="meta-text">投稿者：<%= @post.user.name %></p>
+
+  <% if @post.image.attached? %>
+    <div class="margin-bottom-16">
+      <%= image_tag @post.image, width: 600, height: 600, class: "image-600", alt: @post.title %>
+    </div>
+  <% end %>
+
+  <div class="post-content">
+    <%= simple_format(@post.content) %>
+  </div>
+</div>
+
+<div class="action-group margin-top-16">
+  <% if @post.user == current_user %>
+    <%= button_to "削除", post_path(@post), method: :delete, form: { data: { turbo_confirm: "本当に削除しますか？" } }, class: "btn btn-danger" %>
+  <% end %>
+  <%= link_to "投稿一覧に戻る", posts_path, class: "btn btn-secondary" %>
+  <%= link_to "マイページへ", mypage_path, class: "btn btn-secondary" %>
+</div>

@@ -1,0 +1,19 @@
+<h1>マイページ</h1>
+
+<div class="profile-section">
+  <p><strong>名前：</strong><%= @user.name %></p>
+
+  <div class="icon-preview">
+    <% if @user.icon.attached? %>
+      <%= image_tag @user.icon, width: 600, height: 600, class: "image-600", alt: @user.name %>
+    <% else %>
+      <%= image_tag "NoImage.png", width: 600, height: 600, class: "image-600", alt: "No Image" %>
+    <% end %>
+  </div>
+</div>
+
+<div class="action-group margin-top-16">
+  <%= link_to "投稿一覧画面", posts_path, class: "btn btn-primary" %>
+  <%= link_to "ユーザ編集画面", edit_mypage_path, class: "btn btn-secondary" %>
+  <%= button_to "ログアウト", destroy_user_session_path, method: :delete, class: "btn btn-danger" %>
+</div>

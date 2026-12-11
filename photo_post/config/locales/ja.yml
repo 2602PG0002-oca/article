@@ -1,0 +1,16 @@
+ja:
+  activerecord:
+    models:
+      user: ユーザ
+      post: 投稿
+    attributes:
+      user:
+        name: 名前
+        email: メールアドレス
+        icon: アイコン画像
+        password: パスワード
+        password_confirmation: パスワード（確認）
+      post:
+        title: タイトル
+        content: 投稿内容
+        image: 画像
