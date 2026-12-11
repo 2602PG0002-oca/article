@@ -1,0 +1,18 @@
+ja:
+  activerecord:
+    models:
+      user: ユーザ
+      cooking: 料理
+      genre: ジャンル
+    attributes:
+      user:
+        email: メールアドレス
+        password: パスワード
+        password_confirmation: パスワード（確認）
+      cooking:
+        title: 料理名
+        content: 説明
+        genre: ジャンル
+        genre_id: ジャンル
+      genre:
+        name: ジャンル名

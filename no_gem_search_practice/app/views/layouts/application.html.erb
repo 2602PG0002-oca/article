@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "No Gem Search Practice" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="header-brand"><%= link_to "料理レシピ検索", root_path %></div>
+        <nav class="header-nav">
+          <% if user_signed_in? %>
+            <%= link_to "料理一覧", cookings_path, class: "nav-item" %>
+            <%= link_to "新規料理登録", new_cooking_path, class: "nav-item" %>
+            <%= link_to "新規ジャンル登録", new_genre_path, class: "nav-item" %>
+            <%= button_to "ログアウト", destroy_user_session_path, method: :delete, class: "nav-btn" %>
+          <% else %>
+            <%= link_to "サインアップ", new_user_registration_path, class: "nav-item" %>
+            <%= link_to "ログイン", new_user_session_path, class: "nav-item" %>
+          <% end %>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <% if notice %>
+        <p class="flash-notice"><%= notice %></p>
+      <% end %>
+      <% if alert %>
+        <p class="flash-alert"><%= alert %></p>
+      <% end %>
+
+      <%= yield %>
+    </main>
+  </body>
+</html>

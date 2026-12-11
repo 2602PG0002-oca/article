@@ -1,0 +1,23 @@
+<h1>新規ジャンル登録</h1>
+
+<% if @genre.errors.any? %>
+  <div class="error-box">
+    <ul>
+      <% @genre.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
+
+<%= form_with(model: @genre, local: true) do |form| %>
+  <div class="form-group">
+    <%= form.label :name, "ジャンル名" %>
+    <%= form.text_field :name %>
+  </div>
+
+  <div class="action-group">
+    <%= form.submit "登録する", class: "btn btn-primary" %>
+    <%= link_to "料理一覧へ戻る", cookings_path, class: "btn btn-secondary" %>
+  </div>
+<% end %>

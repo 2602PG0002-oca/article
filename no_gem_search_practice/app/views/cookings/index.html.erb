@@ -1,0 +1,48 @@
+<h1>料理一覧</h1>
+
+<div class="search-box">
+  <%= form_with url: cookings_path, method: :get, local: true do |f| %>
+    <div class="search-row">
+      <div>
+        <%= f.label :title, "料理名：" %>
+        <%= f.text_field :title, value: params[:title], placeholder: "部分一致で検索" %>
+      </div>
+      <div>
+        <%= f.label :genre_id, "ジャンル：" %>
+        <%= f.collection_select(:genre_id, Genre.all, :id, :genre_name, { include_blank: "  ", selected: params[:genre_id] }) %>
+      </div>
+      <div>
+        <%= f.submit "検索", class: "btn btn-primary" %>
+        <%= link_to "リセット", cookings_path, class: "btn btn-secondary" %>
+      </div>
+    </div>
+  <% end %>
+</div>
+
+<div class="action-group margin-bottom-16">
+  <%= link_to "新規料理登録", new_cooking_path, class: "btn btn-primary" %>
+  <%= link_to "新規ジャンル登録", new_genre_path, class: "btn btn-secondary" %>
+</div>
+
+<% if @cookings.any? %>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>料理名</th>
+        <th>ジャンル</th>
+        <th>説明</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @cookings.each do |cooking| %>
+        <tr>
+          <td><%= link_to cooking.title, cooking_path(cooking) %></td>
+          <td><%= cooking.genre.genre_name %></td>
+          <td><%= truncate(cooking.content, length: 60) %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <p>該当する料理がありません。</p>
+<% end %>

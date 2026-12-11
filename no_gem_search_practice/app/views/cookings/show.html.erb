@@ -1,0 +1,16 @@
+<h1>料理詳細</h1>
+
+<div class="card">
+  <h2><%= @cooking.title %></h2>
+  <p><strong>ジャンル：</strong><%= @cooking.genre.genre_name %></p>
+  <p><strong>説明：</strong></p>
+  <div><%= simple_format(@cooking.content) %></div>
+</div>
+
+<div class="action-group">
+  <% if @cooking.user == current_user %>
+    <%= link_to "編集", edit_cooking_path(@cooking), class: "btn btn-primary" %>
+    <%= button_to "削除", cooking_path(@cooking), method: :delete, form: { data: { turbo_confirm: "本当に削除しますか？" } }, class: "btn btn-danger" %>
+  <% end %>
+  <%= link_to "料理一覧へ戻る", cookings_path, class: "btn btn-secondary" %>
+</div>
