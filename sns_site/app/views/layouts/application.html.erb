@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "SNS Site" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="header-brand"><%= link_to "SNS Site", root_path %></div>
+        <nav class="header-nav">
+          <% if user_signed_in? %>
+            <%= link_to "マイページ", mypage_path, class: "nav-item" %>
+            <%= link_to "投稿一覧", posts_path, class: "nav-item" %>
+            <%= link_to "新規投稿", new_post_path, class: "nav-item" %>
+            <%= button_to "ログアウト", destroy_user_session_path, method: :delete, class: "nav-btn" %>
+          <% else %>
+            <%= link_to "トップ", root_path, class: "nav-item" %>
+            <%= link_to "サインアップ", new_user_registration_path, class: "nav-item" %>
+            <%= link_to "ログイン", new_user_session_path, class: "nav-item" %>
+          <% end %>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <% if notice %>
+        <p class="flash-notice"><%= notice %></p>
+      <% end %>
+      <% if alert %>
+        <p class="flash-alert"><%= alert %></p>
+      <% end %>
+
+      <%= yield %>
+    </main>
+  </body>
+</html>

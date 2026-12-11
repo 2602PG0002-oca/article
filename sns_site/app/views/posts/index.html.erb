@@ -1,0 +1,20 @@
+<h1>投稿一覧</h1>
+
+<div class="margin-bottom-16">
+  <%= link_to "新規投稿", new_post_path, class: "btn btn-primary" %>
+</div>
+
+<% if @posts.any? %>
+  <% @posts.each do |post| %>
+    <div class="card">
+      <h3><%= link_to post.title, post_path(post) %></h3>
+      <p><%= truncate(post.comment, length: 100) %></p>
+      <p class="meta-text">
+        投稿者：<%= post.user.name %> |
+        お気に入り数：<%= post.favorites.count %>
+      </p>
+    </div>
+  <% end %>
+<% else %>
+  <p>まだ投稿がありません。</p>
+<% end %>

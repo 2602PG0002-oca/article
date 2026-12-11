@@ -1,0 +1,23 @@
+<h1>投稿詳細</h1>
+
+<div class="card">
+  <h2><%= @post.title %></h2>
+  <p class="meta-text">投稿者：<%= @post.user.name %></p>
+  <div class="post-body"><%= simple_format(@post.comment) %></div>
+
+  <div class="favorite-box">
+    <% if @post.favorited_by?(current_user) %>
+      <%= button_to "♥ お気に入り解除 (#{@post.favorites.count})", post_favorites_path(@post), method: :delete, class: "btn btn-favorite-active" %>
+    <% else %>
+      <%= button_to "♡ お気に入り登録 (#{@post.favorites.count})", post_favorites_path(@post), method: :post, class: "btn btn-favorite" %>
+    <% end %>
+  </div>
+</div>
+
+<div class="action-group">
+  <% if @post.user == current_user %>
+    <%= link_to "編集", edit_post_path(@post), class: "btn btn-primary" %>
+    <%= button_to "削除", @post, method: :delete, form: { data: { turbo_confirm: "本当に削除しますか？" } }, class: "btn btn-danger" %>
+  <% end %>
+  <%= link_to "投稿一覧に戻る", posts_path, class: "btn btn-secondary" %>
+</div>

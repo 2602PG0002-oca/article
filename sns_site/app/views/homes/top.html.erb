@@ -1,0 +1,12 @@
+<h1>SNSサイトへようこそ</h1>
+<p>投稿やお気に入り機能を楽しめるSNSアプリケーションです。</p>
+
+<div class="action-group">
+  <% if user_signed_in? %>
+    <%= link_to "マイページへ", mypage_path, class: "btn btn-primary" %>
+    <%= link_to "投稿一覧へ", posts_path, class: "btn btn-secondary" %>
+  <% else %>
+    <%= link_to "サインアップ", new_user_registration_path, class: "btn btn-primary" %>
+    <%= link_to "ログイン", new_user_session_path, class: "btn btn-secondary" %>
+  <% end %>
+</div>
