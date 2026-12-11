@@ -1,0 +1,25 @@
+<% if article.errors.any? %>
+  <div class="error-box">
+    <ul>
+      <% article.errors.full_messages.each do |message| %>
+        <li class="text-red"><%= message %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
+
+<%= form_with(model: article, local: true, class: "article-form") do |form| %>
+  <div class="form-group">
+    <%= form.label :title, "タイトル", class: "form-label" %>
+    <%= form.text_field :title, class: "form-input" %>
+  </div>
+
+  <div class="form-group">
+    <%= form.label :content, "投稿内容", class: "form-label" %>
+    <%= form.text_area :content, rows: 6, class: "form-textarea" %>
+  </div>
+
+  <div>
+    <%= form.submit submit_label, class: "btn btn-primary width-120" %>
+  </div>
+<% end %>

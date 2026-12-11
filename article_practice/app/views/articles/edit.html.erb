@@ -1,0 +1,8 @@
+<h1 class="page-title">投稿編集</h1>
+
+<%= render "form", article: @article, submit_label: "更新する" %>
+
+<div class="margin-top-20 action-group">
+  <%= link_to "詳細に戻る", article_path(@article), class: "btn btn-secondary" %>
+  <%= link_to "一覧に戻る", articles_path, class: "btn btn-secondary" %>
+</div>

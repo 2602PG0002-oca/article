@@ -1,0 +1,35 @@
+<h1 class="page-title">投稿一覧</h1>
+
+<% if flash[:notice] %>
+  <p class="flash-message text-green"><%= flash[:notice] %></p>
+<% end %>
+<% if flash[:alert] %>
+  <p class="flash-message text-red"><%= flash[:alert] %></p>
+<% end %>
+
+<div class="margin-bottom-20">
+  <%= link_to "新規投稿", new_article_path, class: "btn btn-primary" %>
+</div>
+
+<% if @articles.any? %>
+  <table class="article-table">
+    <thead>
+      <tr>
+        <th class="width-90">ID</th>
+        <th>タイトル</th>
+        <th>投稿内容</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @articles.each do |article| %>
+        <tr>
+          <td><%= article.id %></td>
+          <td><%= link_to article.title, article_path(article), class: "article-link" %></td>
+          <td><%= truncate(article.content, length: 60) %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <p>まだ投稿がありません。</p>
+<% end %>

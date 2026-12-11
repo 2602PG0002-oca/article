@@ -1,0 +1,18 @@
+<h1 class="page-title">投稿詳細</h1>
+
+<div class="article-card">
+  <div class="margin-bottom-12">
+    <strong>タイトル：</strong>
+    <span><%= @article.title %></span>
+  </div>
+  <div class="margin-bottom-20">
+    <strong>投稿内容：</strong>
+    <div class="article-content"><%= simple_format(@article.content) %></div>
+  </div>
+</div>
+
+<div class="action-group">
+  <%= link_to "編集", edit_article_path(@article), class: "btn btn-primary width-90" %>
+  <%= button_to "削除", article_path(@article), method: :delete, form: { data: { turbo_confirm: "本当に削除しますか？" } }, class: "btn btn-danger width-90" %>
+  <%= link_to "一覧に戻る", articles_path, class: "btn btn-secondary" %>
+</div>
