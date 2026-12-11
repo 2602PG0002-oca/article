@@ -1,0 +1,39 @@
+<h1>投稿一覧</h1>
+
+<div class="search-box">
+  <%= search_form_for @q, url: posts_path, method: :get do |f| %>
+    <%= f.label :title_or_content_cont, "投稿検索" %>
+    <%= f.search_field :title_or_content_cont, placeholder: "タイトル・内容を入力..." %>
+    <%= f.submit "検索", class: "btn btn-primary" %>
+    <%= link_to "リセット", posts_path, class: "btn btn-secondary" %>
+  <% end %>
+</div>
+
+<div class="margin-bottom-16">
+  <%= link_to "新規投稿", new_post_path, class: "btn btn-primary" %>
+</div>
+
+<% if @posts.any? %>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>タイトル</th>
+        <th>投稿内容</th>
+        <th>投稿者</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @posts.each do |post| %>
+        <tr>
+          <td><%= post.id %></td>
+          <td><%= link_to post.title, post_path(post) %></td>
+          <td><%= truncate(post.content, length: 60) %></td>
+          <td><%= link_to post.user.name, mypage_path(post.user) %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <p>該当する投稿が見つかりませんでした。</p>
+<% end %>

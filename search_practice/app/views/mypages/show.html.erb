@@ -1,0 +1,23 @@
+<h1>マイページ</h1>
+
+<div class="card">
+  <p><strong>名前：</strong><%= @user.name %></p>
+  <p><strong>メールアドレス：</strong><%= @user.email %></p>
+</div>
+
+<h2><%= @user.name %> の投稿一覧</h2>
+<% if @posts.any? %>
+  <% @posts.each do |post| %>
+    <div class="card">
+      <h3><%= link_to post.title, post_path(post) %></h3>
+      <p><%= truncate(post.content, length: 80) %></p>
+    </div>
+  <% end %>
+<% else %>
+  <p>投稿はまだありません。</p>
+<% end %>
+
+<div class="margin-top-16">
+  <%= link_to "ユーザ一覧へ", mypages_path, class: "btn btn-secondary" %>
+  <%= link_to "投稿一覧へ", posts_path, class: "btn btn-secondary" %>
+</div>

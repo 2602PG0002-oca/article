@@ -1,0 +1,14 @@
+<h1>投稿詳細</h1>
+
+<div class="card">
+  <h2><%= @post.title %></h2>
+  <p class="meta-text">投稿者：<%= link_to @post.user.name, mypage_path(@post.user) %></p>
+  <div><%= simple_format(@post.content) %></div>
+</div>
+
+<div class="action-group">
+  <% if @post.user == current_user %>
+    <%= button_to "削除", post_path(@post), method: :delete, form: { data: { turbo_confirm: "本当に削除しますか？" } }, class: "btn btn-danger" %>
+  <% end %>
+  <%= link_to "投稿一覧へ戻る", posts_path, class: "btn btn-secondary" %>
+</div>
