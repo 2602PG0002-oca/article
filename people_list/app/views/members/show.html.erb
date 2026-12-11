@@ -1,0 +1,9 @@
+<p class="notice-text"><%= notice %></p>
+
+<%= render @member %>
+
+<div class="action-links">
+  <%= link_to "編集", edit_member_path(@member) %> |
+  <%= link_to "一覧に戻る", members_path %>
+  <%= button_to "削除", @member, method: :delete %>
+</div>
